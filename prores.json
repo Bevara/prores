@@ -1,0 +1,48 @@
+{
+    "name": "prores",
+    "version": "1.0.0",
+    "description": "Apple ProRes 422 and 4444 decoder",
+    "filters": [
+        "proresdec"
+    ],
+    "help": "This filter decodes Apple ProRes 422 (Proxy, LT, 422, HQ) and 4444 (4444, 4444 XQ) to YUV 4:2:0, 8 bits. The alpha channel is dropped; ProRes RAW is not supported.",
+    "support": [
+        "video"
+    ],
+    "sources": "https://github.com/Bevara/prores",
+    "filter_source": {
+        "proresdec": "dec_prores.c"
+    },
+    "Format": [
+        "Apple ProRes 422",
+        "Apple ProRes 4444"
+    ],
+    "using": [
+        "mm_solver_1.0.1",
+        "mm_solver_1.0.2",
+        "mm_solver_1.0.3",
+        "mm_solver_1.0.4",
+        "mm_solver_1.0.5",
+        "mm_solver_1.0.6",
+        "mm_solver_1.0.7",
+        "mm_solver_1.0.8",
+        "mm_solver_1.0.9"
+    ],
+    "runtime": {
+        "proresdec": {
+            "outputs": [
+                {
+                    "property": "GF_PROP_PID_PIXFMT",
+                    "format": [
+                        "GF_PIXEL_YUV"
+                    ]
+                }
+            ]
+        }
+    },
+    "patents": {
+        "status": "under-review",
+        "note": "one Apple patent found on the entropy coding (US 7,486,211, filed April 2007, United States only): its claims are on encoding, and it ends in April 2027 at the latest; SMPTE RDD 36 refers such questions to Apple",
+        "checked": "2026-12-16"
+    }
+}
